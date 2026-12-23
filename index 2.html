@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐾 WhiskerHub</title>
+<link rel="icon" type="image/png" href="https://whiskerhub.github.io/whiskerhub.png">
+<link rel="apple-touch-icon" href="https://whiskerhub.github.io/whiskerhub.png">
+<link rel="stylesheet" href="https://whiskerhub.github.io/whiskerpet.css">
+<meta name="google-site-verification" content="hPq_WPZAvU4KE1qqk9TOxsd2XuAZEduUX5T1LQYAd-A">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--wp-height:140px}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--page);color:var(--ink);transition:background .5s,color .3s}
+body.light-mode{--page:#f0f1ee;--surface:#fff;--card:#fff;--ink:#202622;--muted:#525d57;--line:#d1d7d0;--hover:#87988a;--shadow:rgba(31,44,34,.09);--control:#fff}
+body.dark-mode{--page:#182534;--surface:#263745;--card:#304350;--ink:#f6f8f6;--muted:#d0dbdf;--line:#52616a;--hover:#9aadb4;--shadow:rgba(0,0,0,.22);--control:#304350}
+body.has-whiskerpet{padding-top:calc(var(--wp-height) + 24px)}
+.hub-container{position:relative;z-index:1;width:100%;max-width:1200px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 8px 28px var(--shadow);transition:background .4s,border-color .4s}
+.hub-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.header-left{display:flex;align-items:center;gap:12px}
+.hub-header h1{font-size:clamp(1.65rem,4vw,2.6rem);font-weight:800;letter-spacing:-.045em;color:var(--ink);line-height:1.15}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--line);background:var(--control);color:var(--ink);border-radius:10px;cursor:pointer;font:600 .9rem system-ui,sans-serif;transition:background .2s,border-color .2s}
+.theme-toggle:hover{border-color:var(--hover)}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.project-card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 16px;transition:transform .2s,box-shadow .2s,border-color .2s;color:var(--ink);min-width:0}
+.project-card:hover{transform:translateY(-3px);border-color:var(--hover);box-shadow:0 6px 16px var(--shadow)}
+.card-image{width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:var(--page);border:1px solid var(--line)}
+.card-image img{width:100%;height:100%;object-fit:cover;display:block}
+.card-emoji{font-size:1.5rem;line-height:1.2;margin-top:5px}
+.card-title{font-weight:750;font-size:1.1rem;letter-spacing:-.025em;overflow-wrap:anywhere}
+.card-desc{font-size:.78rem;line-height:1.35;color:var(--muted)}
+.hub-footer{margin-top:28px;border-top:1px solid var(--line);padding-top:17px;text-align:center;color:var(--muted);font-size:.8rem}
+.stars{display:none}
+/* Natural outdoor colors, independent of the neutral page interface. */
+.whiskerpet{position:absolute;top:0;left:0;width:100%;height:var(--wp-height);overflow:hidden;z-index:5;user-select:none;-webkit-user-select:none}
+body.light-mode .whiskerpet{background:linear-gradient(180deg,#369bd8 0%,#80c9ee 100%);border-bottom:1px solid #4b6630}
+body.dark-mode .whiskerpet{background:linear-gradient(180deg,#17334e 0%,#385d7a 100%);border-bottom:1px solid #375338}
+#wpCanvas{position:absolute;top:0;left:0;display:block;image-rendering:pixelated;touch-action:none}
+.wp-title{position:absolute;top:10px;left:14px;font:700 .72rem 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;opacity:1}
+body.light-mode .wp-title{color:#17364d}body.dark-mode .wp-title{color:#fff}
+.wp-toolbar{position:absolute;top:8px;right:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;z-index:2;max-width:calc(100% - 150px)}
+.wp-btn{display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:8px;font:600 .78rem system-ui,sans-serif;cursor:pointer;transition:transform .2s;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.light-mode .wp-btn{background:#fff;border:1px solid #6c9cb7;color:#17364d}body.light-mode .wp-btn:hover{background:#f0f6fa;border-color:#356e91}
+body.dark-mode .wp-btn{background:#29455d;border:1px solid #8099aa;color:#fff}body.dark-mode .wp-btn:hover{background:#365974;border-color:#c5d5dd}
+.wp-btn:active{transform:scale(.97)}.wp-toy{cursor:grab;touch-action:none}.wp-toy:active{cursor:grabbing}
+.wp-btn canvas{height:18px;width:auto;display:block;image-rendering:pixelated}
+.wp-ghost{position:fixed;z-index:9999;pointer-events:none;image-rendering:pixelated;transform:translate(-50%,-50%) rotate(-12deg)}
+:focus-visible,.wp-btn:focus-visible{outline:2px solid #2675aa;outline-offset:3px}
+@media(max-width:700px){.hub-container{padding:24px 18px}.project-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.card-title{font-size:1rem}.wp-btn span{display:none}}
+@media(max-width:600px){:root{--wp-height:120px}}
+@media(max-width:450px){body{padding:12px}body.has-whiskerpet{padding-top:calc(var(--wp-height) + 12px)}.project-grid{grid-template-columns:1fr 1fr;gap:10px}.hub-container{padding:16px 12px;border-radius:14px}.hub-header{margin-bottom:18px;gap:8px}.theme-toggle{font-size:.75rem;padding:7px 10px}.project-card{padding:8px 8px 12px}.card-desc{font-size:.7rem}.wp-title{top:12px;left:10px;font-size:.62rem}.wp-toolbar{top:6px;right:8px;gap:6px;max-width:calc(100% - 110px)}.wp-btn{height:28px;padding:0 9px}.wp-btn canvas{height:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Restore WhiskerHub glass surfaces; natural colors remain unchanged. */
+body.light-mode{--page:#e9ece8;--surface:rgba(255,255,255,.68);--card:rgba(255,255,255,.48);--control:rgba(255,255,255,.42);--line:rgba(255,255,255,.72);--hover:rgba(75,91,79,.35);--shadow:rgba(31,44,34,.12);background:radial-gradient(ellipse at 18% 20%,#fff 0%,transparent 52%),radial-gradient(ellipse at 83% 85%,#cdd7d2 0%,transparent 55%),#e9ece8}
+body.dark-mode{--page:#182534;--surface:rgba(23,35,47,.70);--card:rgba(255,255,255,.065);--control:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--hover:rgba(220,235,246,.32);--shadow:rgba(0,0,0,.28);background:radial-gradient(ellipse at 20% 10%,#30485c 0%,transparent 55%),radial-gradient(ellipse at 90% 90%,#243a43 0%,transparent 58%),#182534}
+.hub-container{border-radius:48px;padding:40px 35px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 25px 60px -10px var(--shadow),inset 0 1px 0 rgba(255,255,255,.23)}
+.hub-header{margin-bottom:36px}
+.project-grid{gap:20px}
+.project-card{position:relative;overflow:hidden;border-radius:28px;padding:20px 14px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 16px var(--shadow);transition:transform .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.project-card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08)}
+body.light-mode .project-card:hover{background:rgba(255,255,255,.82)}
+body.dark-mode .project-card:hover{background:rgba(255,255,255,.13)}
+.project-card:hover{box-shadow:0 12px 32px var(--shadow);transform:translateY(-3px)}
+.card-image{border-radius:20px;transition:transform .3s ease;background:rgba(255,255,255,.08)}
+.project-card:hover .card-image{transform:scale(1.02)}
+.theme-toggle{border-radius:40px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .3s ease,background .3s ease,border-color .3s ease}
+.theme-toggle:hover{transform:scale(1.04)}
+.hub-footer{margin-top:36px;padding-top:20px;border-color:rgba(120,135,125,.18)}
+body.dark-mode .stars{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 25% 45%,#ddd,transparent),radial-gradient(2px 2px at 45% 10%,#eee,transparent),radial-gradient(1px 1px at 65% 55%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 25%,#ddd,transparent),radial-gradient(1px 1px at 15% 70%,#fff,transparent),radial-gradient(2px 2px at 35% 85%,#eee,transparent),radial-gradient(1px 1px at 55% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 75% 75%,#ddd,transparent),radial-gradient(1px 1px at 92% 60%,#fff,transparent);background-size:240px 240px;animation:glassTwinkle 8s ease-in-out infinite alternate}
+@keyframes glassTwinkle{from{opacity:.45}to{opacity:.85}}
+.wp-btn{border-radius:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.08)}
+body.light-mode .wp-btn{background:rgba(255,255,255,.48);border-color:rgba(255,255,255,.7)}
+body.light-mode .wp-btn:hover{background:rgba(255,255,255,.82)}
+body.dark-mode .wp-btn{background:rgba(18,35,52,.45);border-color:rgba(255,255,255,.3)}
+body.dark-mode .wp-btn:hover{background:rgba(54,89,116,.78)}
+@media(max-width:700px){.hub-container{padding:24px 18px}.project-grid{gap:14px}.project-card{padding:14px 10px 12px}}
+@media(max-width:450px){.hub-container{padding:16px 12px;border-radius:28px}.project-grid{gap:10px}.project-card{padding:8px 8px 12px;border-radius:20px}.card-image{border-radius:14px}.hub-header{margin-bottom:18px}.hub-footer{margin-top:18px;padding-top:12px}}
+@media(prefers-reduced-motion:reduce){body.dark-mode .stars{animation:none}}
+
+</style>
+</head>
+<body class="light-mode has-whiskerpet">
+<section class="whiskerpet" id="whiskerpet" aria-label="WhiskerPet – interaktif piksel kedi">
+<canvas id="wpCanvas" aria-hidden="true"></canvas><span class="wp-title">WhiskerPet</span>
+<div class="wp-toolbar">
+<div class="wp-btn wp-toy" id="wpYarnSrc" data-toy="yarn" role="button" tabindex="0" aria-label="Yumak bırak" title="Yumağı sürükleyip kedi alanına bırak (veya tıkla)"><canvas id="wpYarnIcon" width="7" height="7"></canvas><span>Yumak</span></div>
+<div class="wp-btn wp-toy" id="wpBallSrc" data-toy="ball" role="button" tabindex="0" aria-label="Top bırak" title="Topu sürükleyip kedi alanına bırak (veya tıkla)"><canvas id="wpBallIcon" width="7" height="7"></canvas><span>Top</span></div>
+<div class="wp-btn wp-toy" id="wpMouseSrc" data-toy="mouse" role="button" tabindex="0" aria-label="Oyuncak fare bırak" title="Oyuncak fareyi sürükleyip kedi alanına bırak (veya tıkla)"><canvas id="wpMouseIcon" width="12" height="7"></canvas><span>Fare</span></div>
+<button class="wp-btn" id="wpFeedBtn" type="button" aria-label="Mama ver" title="Mama ver"><canvas id="wpBowlIcon" width="12" height="7"></canvas><span>Mama</span></button>
+<button class="wp-btn" id="wpMilkBtn" type="button" aria-label="Süt ver" title="Süt ver"><canvas id="wpMilkIcon" width="12" height="7"></canvas><span>Süt</span></button>
+</div></section>
+<div class="stars"></div>
+<main class="hub-container">
+<header class="hub-header"><div class="header-left"><h1>🐾 WhiskerHub</h1></div><button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir" type="button"><span id="themeIcon">☀️</span><span id="themeText">Açık</span></button></header>
+<div class="project-grid">
+<a href="https://whiskerhub.github.io/Cat_Adventure" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown1.png" alt="Cat Adventure"></div><div class="card-emoji">👾</div><div class="card-title">Cat Adventure</div><div class="card-desc">Piksel bir kedinin macerası</div></a>
+<a href="https://whiskerhub.github.io/WhiskerShop" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown.png" alt="WhiskerShop"></div><div class="card-emoji">🛍️</div><div class="card-title">WhiskerShop</div><div class="card-desc">40 ürün · kargo oyunu</div></a>
+<a href="https://whiskerhub.github.io/WhiskerCatcha" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown3.png" alt="WhiskerCatcha"></div><div class="card-emoji">🐈</div><div class="card-title">WhiskerCatcha</div><div class="card-desc">I&#x27;m not a cat</div></a>
+<a href="https://whiskerhub.github.io/WhiskerAirport/" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown4.png" alt="WhiskerAirport"></div><div class="card-emoji">✈️</div><div class="card-title">WhiskerAirport</div><div class="card-desc">Uçuş oyunu · Uçak satın alma</div></a>
+<a href="https://whiskerhub.github.io/WhiskerAI" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown5.png" alt="WhiskerAI"></div><div class="card-emoji">🤖</div><div class="card-title">WhiskerAI</div><div class="card-desc">Yapay Zeka · WhiskerAI</div></a>
+<a href="https://whiskerhub.github.io/WhiskerStagram" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/stagram.png" alt="WhiskerStagram"></div><div class="card-emoji">📸</div><div class="card-title">WhiskerStagram</div><div class="card-desc">Sosyal Medya · 3 aşamalı oyun</div></a>
+</div><footer class="hub-footer">2026 · WhiskerHub</footer></main>
+<script>
+const DAY_MS=30000,NIGHT_MS=25000;
+const toggle=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon'),text=document.getElementById('themeText');
+let cycleTimer=null;
+function applyTheme(dark){document.body.classList.toggle('dark-mode',dark);document.body.classList.toggle('light-mode',!dark);icon.textContent=dark?'⏾':'☀';text.textContent=dark?'Koyu':'Açık';}
+function scheduleNext(){clearTimeout(cycleTimer);const dark=document.body.classList.contains('dark-mode');cycleTimer=setTimeout(()=>{applyTheme(!dark);scheduleNext()},dark?NIGHT_MS:DAY_MS);}
+applyTheme(false);scheduleNext();toggle.addEventListener('click',()=>{applyTheme(!document.body.classList.contains('dark-mode'));scheduleNext()});
+</script>
+<script>
+/* Load the original WhiskerPet from your repository; change only color constants,
+   leaving its behavior and animations unchanged. No external library required. */
+(async()=>{
+const hosted=location.origin==='https://whiskerhub.github.io';
+const source=hosted?'./whiskerpet.js':'https://raw.githubusercontent.com/whiskerhub/whiskerhub.github.io/main/whiskerpet.js';
+const colors={
+'#3b2f4f':'#493021','#f2b880':'#d99549','#d98f4e':'#9d592d','#fff4e6':'#fff8e8','#ff9ec7':'#cf9180','#2a2140':'#27231d','#6a5a8a':'#76695d',
+'#ff7eb6':'#b93729','#ffc7e0':'#f08767','#5bb8ff':'#267ec2','#b9b2c9':'#8c9293','#8fd3ff':'#367fb3','#cfefff':'#9ecbe8','#ffa9cf':'#a64e37','#ffd6e8':'#e0b79c','#ff6b9d':'#d12c27','#ff5c8a':'#e34a2b',
+'#d8c7ff':'#88603b','#a98cf0':'#408032','#c3a9f6':'#62442e','#9fdcb0':'#3b8b35','#7a55d8':'#405461',
+'#17122e':'#513c2b','#3d3166':'#396136','#221a42':'#392a22','#2e6b57':'#396b38','#bfb3e0':'#c5d4de','#cfc4ee':'#d9e4eb','#ffd27a':'#ffbd35','#ffe9a8':'#fff1a0'};
+try{
+ const response=await fetch(source,{cache:'no-cache'});if(!response.ok)throw new Error('WhiskerPet '+response.status);
+ let js=await response.text();
+ if(!js.includes('const THEMES')||!js.includes('const C ='))throw new Error('Beklenmeyen WhiskerPet kaynağı');
+ js=js.replace(/#[\da-f]{6}\b/gi,c=>colors[c.toLowerCase()]||c);
+ const script=document.createElement('script');script.textContent=js;document.body.appendChild(script);
+}catch(error){console.warn('Renkler uygulanamadı, orijinal WhiskerPet yükleniyor.',error);const script=document.createElement('script');script.src=hosted?'./whiskerpet.js':'https://whiskerhub.github.io/whiskerpet.js';document.body.appendChild(script);}
+})();
+</script>
+</body></html>
