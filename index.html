@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🐾 WhiskerHub</title>
+<title>WhiskerHub</title>
 <link rel="icon" type="image/png" href="https://whiskerhub.github.io/whiskerhub.png">
 <link rel="apple-touch-icon" href="https://whiskerhub.github.io/whiskerhub.png">
 <link rel="stylesheet" href="https://whiskerhub.github.io/whiskerpet.css">
@@ -26,8 +26,7 @@ body.has-whiskerpet{padding-top:calc(var(--wp-height) + 24px)}
 .project-card:hover{transform:translateY(-3px);border-color:var(--hover);box-shadow:0 6px 16px var(--shadow)}
 .card-image{width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:var(--page);border:1px solid var(--line)}
 .card-image img{width:100%;height:100%;object-fit:cover;display:block}
-.card-emoji{font-size:1.5rem;line-height:1.2;margin-top:5px}
-.card-title{font-weight:750;font-size:1.1rem;letter-spacing:-.025em;overflow-wrap:anywhere}
+.card-title{margin-top:6px;font-weight:750;font-size:1.1rem;letter-spacing:-.025em;overflow-wrap:anywhere}
 .card-desc{font-size:.78rem;line-height:1.35;color:var(--muted)}
 .hub-footer{margin-top:28px;border-top:1px solid var(--line);padding-top:17px;text-align:center;color:var(--muted);font-size:.8rem}
 .stars{display:none}
@@ -78,11 +77,20 @@ body.dark-mode .wp-btn:hover{background:rgba(54,89,116,.78)}
 @media(max-width:450px){.hub-container{padding:16px 12px;border-radius:28px}.project-grid{gap:10px}.project-card{padding:8px 8px 12px;border-radius:20px}.card-image{border-radius:14px}.hub-header{margin-bottom:18px}.hub-footer{margin-top:18px;padding-top:12px}}
 @media(prefers-reduced-motion:reduce){body.dark-mode .stars{animation:none}}
 
+.project-card.locked{cursor:default}
+.project-card.locked:hover{transform:none!important}
+.project-card.locked:hover .card-image{transform:none}
+.locked .card-image{position:relative}
+.locked .card-image img{filter:grayscale(1) brightness(.8)}
+.locked .card-title{color:var(--muted)}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(22,30,38,.42);color:#fff;font-weight:700;font-size:.85rem}
+@media(max-width:450px){.lock svg{width:27px;height:33px}.lock{font-size:.75rem;gap:6px}}
+
 </style>
 </head>
 <body class="light-mode has-whiskerpet">
 <section class="whiskerpet" id="whiskerpet" aria-label="WhiskerPet – interaktif piksel kedi">
-<canvas id="wpCanvas" aria-hidden="true"></canvas><span class="wp-title">WhiskerPet</span>
+<canvas id="wpCanvas" aria-hidden="true"></canvas><span class="wp-title" lang="en">WhiskerPet</span>
 <div class="wp-toolbar">
 <div class="wp-btn wp-toy" id="wpYarnSrc" data-toy="yarn" role="button" tabindex="0" aria-label="Yumak bırak" title="Yumağı sürükleyip kedi alanına bırak (veya tıkla)"><canvas id="wpYarnIcon" width="7" height="7"></canvas><span>Yumak</span></div>
 <div class="wp-btn wp-toy" id="wpBallSrc" data-toy="ball" role="button" tabindex="0" aria-label="Top bırak" title="Topu sürükleyip kedi alanına bırak (veya tıkla)"><canvas id="wpBallIcon" width="7" height="7"></canvas><span>Top</span></div>
@@ -92,20 +100,20 @@ body.dark-mode .wp-btn:hover{background:rgba(54,89,116,.78)}
 </div></section>
 <div class="stars"></div>
 <main class="hub-container">
-<header class="hub-header"><div class="header-left"><h1>🐾 WhiskerHub</h1></div><button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir" type="button"><span id="themeIcon">☀️</span><span id="themeText">Açık</span></button></header>
+<header class="hub-header"><div class="header-left"><h1>WhiskerHub</h1></div><button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir" type="button"><span id="themeText">Açık</span></button></header>
 <div class="project-grid">
-<a href="https://whiskerhub.github.io/Cat_Adventure" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown1.png" alt="Cat Adventure"></div><div class="card-emoji">👾</div><div class="card-title">Cat Adventure</div><div class="card-desc">Piksel bir kedinin macerası</div></a>
-<a href="https://whiskerhub.github.io/WhiskerShop" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Gemini_Generated_Image_23ce7b7d92e2c76f.jpeg" alt="WhiskerShop"></div><div class="card-emoji">🛍️</div><div class="card-title">WhiskerShop</div><div class="card-desc">40 ürün · kargo oyunu</div></a>
-<a href="https://whiskerhub.github.io/WhiskerCatcha" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown3.png" alt="WhiskerCatcha"></div><div class="card-emoji">🐈</div><div class="card-title">WhiskerCatcha</div><div class="card-desc">I&#x27;m not a cat</div></a>
-<a href="https://whiskerhub.github.io/WhiskerAirport/" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown4.png" alt="WhiskerAirport"></div><div class="card-emoji">✈️</div><div class="card-title">WhiskerAirport</div><div class="card-desc">Uçuş oyunu · Uçak satın alma</div></a>
-<a href="https://whiskerhub.github.io/WhiskerAI" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown5.png" alt="WhiskerAI"></div><div class="card-emoji">🤖</div><div class="card-title">WhiskerAI</div><div class="card-desc">Yapay Zeka · WhiskerAI</div></a>
-<a href="https://whiskerhub.github.io/WhiskerStagram" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/stagram.png" alt="WhiskerStagram"></div><div class="card-emoji">📸</div><div class="card-title">WhiskerStagram</div><div class="card-desc">Sosyal Medya · 3 aşamalı oyun</div></a>
+<a href="https://whiskerhub.github.io/Cat_Adventure" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown1.png" alt="Cat Adventure"></div><div class="card-title">Cat Adventure</div><div class="card-desc">Piksel bir kedinin macerası</div></a>
+<a href="https://whiskerhub.github.io/WhiskerShop" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Gemini_Generated_Image_23ce7b7d92e2c76f.jpeg" alt="WhiskerShop"></div><div class="card-title">WhiskerShop</div><div class="card-desc">40 ürün · kargo oyunu</div></a>
+<a href="https://whiskerhub.github.io/WhiskerCatcha" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown3.png" alt="WhiskerCatcha"></div><div class="card-title">WhiskerCatcha</div><div class="card-desc">I&#x27;m not a cat</div></a>
+<a href="https://whiskerhub.github.io/WhiskerAirport/" target="_blank" rel="noopener" class="project-card"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown4.png" alt="WhiskerAirport"></div><div class="card-title">WhiskerAirport</div><div class="card-desc">Uçuş oyunu · Uçak satın alma</div></a>
+<div class="project-card locked" aria-disabled="true"><div class="card-image"><img src="https://whiskerhub.github.io/images/Unknown5.png" alt="WhiskerAI"><div class="lock"><svg viewBox="0 0 9 11" width="36" height="44" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M2 0h5v1h1v4h1v6H0V5h1V1h1zM3 2v3h3V2z"/><path fill="#26333d" d="M4 7h1v2H4z"/></svg><span>Güncelleniyor</span></div></div><div class="card-title">WhiskerAI</div></div>
+<div class="project-card locked" aria-disabled="true"><div class="card-image"><img src="https://whiskerhub.github.io/images/stagram.png" alt="WhiskerStagram"><div class="lock"><svg viewBox="0 0 9 11" width="36" height="44" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M2 0h5v1h1v4h1v6H0V5h1V1h1zM3 2v3h3V2z"/><path fill="#26333d" d="M4 7h1v2H4z"/></svg><span>Güncelleniyor</span></div></div><div class="card-title">WhiskerStagram</div></div>
 </div><footer class="hub-footer">2026 · WhiskerHub</footer></main>
 <script>
 const DAY_MS=30000,NIGHT_MS=25000;
-const toggle=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon'),text=document.getElementById('themeText');
+const toggle=document.getElementById('themeToggle'),text=document.getElementById('themeText');
 let cycleTimer=null;
-function applyTheme(dark){document.body.classList.toggle('dark-mode',dark);document.body.classList.toggle('light-mode',!dark);icon.textContent=dark?'⏾':'☀';text.textContent=dark?'Koyu':'Açık';}
+function applyTheme(dark){document.body.classList.toggle('dark-mode',dark);document.body.classList.toggle('light-mode',!dark);text.textContent=dark?'Koyu':'Açık';}
 function scheduleNext(){clearTimeout(cycleTimer);const dark=document.body.classList.contains('dark-mode');cycleTimer=setTimeout(()=>{applyTheme(!dark);scheduleNext()},dark?NIGHT_MS:DAY_MS);}
 applyTheme(false);scheduleNext();toggle.addEventListener('click',()=>{applyTheme(!document.body.classList.contains('dark-mode'));scheduleNext()});
 </script>
@@ -129,4 +137,5 @@ try{
 }catch(error){console.warn('Renkler uygulanamadı, orijinal WhiskerPet yükleniyor.',error);const script=document.createElement('script');script.src=hosted?'./whiskerpet.js':'https://whiskerhub.github.io/whiskerpet.js';document.body.appendChild(script);}
 })();
 </script>
+<script src="kis.js"></script>
 </body></html>
