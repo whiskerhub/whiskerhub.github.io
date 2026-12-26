@@ -218,14 +218,20 @@
         const g = bg.getContext('2d');
         g.clearRect(0, 0, W, H);
 
+        // kışın zemin karla kaplı
+        const kar = document.body.classList.contains('kis');
+        const th = kar ? Object.assign({}, theme, isDark
+            ? { ground: '#c3d6e8', line: '#eef6fd', dots: '#a9c2da', tuft: '#eef6fd' }
+            : { ground: '#f2f8fd', line: '#ffffff', dots: '#cfe1f0', tuft: '#ffffff' }) : theme;
+
         // zemin
-        g.fillStyle = theme.ground;
+        g.fillStyle = th.ground;
         g.fillRect(0, GY, W, H - GY);
-        g.fillStyle = theme.line;
+        g.fillStyle = th.line;
         g.fillRect(0, GY, W, 1);
 
         // zemin dokusu
-        g.fillStyle = theme.dots;
+        g.fillStyle = th.dots;
         const gh = H - GY - 2;
         for (let x = 0; x < W; x++) {
             const r = hash(x + 17);
@@ -233,7 +239,7 @@
         }
 
         // çimen tutamları
-        g.fillStyle = theme.tuft;
+        g.fillStyle = th.tuft;
         for (let x = 2; x < W - 3; x++) {
             if (hash(x * 3 + 5) % 19 === 0) {
                 g.fillRect(x, GY - 2, 1, 2);
@@ -666,6 +672,10 @@
         dt.push([hx + 5, hy + 4, 3, 2, C.w], [hx + 7, hy + 4, 1, 1, C.p]);
         if (mouth) dt.push([hx + 5, hy + 6, 3, 1, C.e]);
         dt.push([hx + 8, hy + 4, 2, 1, C.wh], [hx + 8, hy + 6, 2, 1, C.wh]); // bıyıklar
+        if (document.body.classList.contains('kis')) {      // kışlık bere
+            sh.push([hx, hy - 4, 8, 4, '#b93729'], [hx + 2, hy - 7, 4, 3, '#ffffff'], [hx - 1, hy - 1, 10, 2, '#ffffff']);
+            dt.push([hx - 1, hy - 1, 10, 2, '#ffffff']);
+        }
         return { sh, dt };
     }
 
