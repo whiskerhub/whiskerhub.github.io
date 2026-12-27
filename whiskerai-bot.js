@@ -9,10 +9,10 @@
       position: fixed;
       right: 22px;
       bottom: 22px;
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       padding: 0;
-      border: 2px solid rgba(255,255,255,.75);
+      border: 2px solid rgba(255,255,255,.8);
       border-radius: 50%;
       background: rgba(255,255,255,.8);
       box-shadow: 0 5px 24px rgba(0,0,0,.2);
@@ -37,51 +37,20 @@
     #waPencere {
       position: fixed;
       right: 22px;
-      bottom: 102px;
-      width: min(650px, calc(100vw - 44px));
-      height: min(650px, calc(100vh - 140px));
+      bottom: 104px;
+      width: min(700px, calc(100vw - 44px));
+      height: min(720px, calc(100vh - 140px));
       z-index: 9997;
       display: flex;
-      flex-direction: column;
-      background: #fff;
-      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      border: 0;
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 18px 65px rgba(0,0,0,.3);
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: opacity .25s, transform .25s;
+      box-shadow: 0 18px 65px rgba(0,0,0,.28);
     }
 
     #waPencere[hidden] {
       display: none;
-    }
-
-    #waUst {
-      height: 46px;
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      background: #263b4c;
-      color: white;
-      font: 700 .9rem system-ui, sans-serif;
-    }
-
-    #waKapat {
-      width: 30px;
-      height: 30px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255,255,255,.15);
-      color: white;
-      font-size: 19px;
-      cursor: pointer;
-    }
-
-    #waKapat:hover {
-      background: rgba(255,255,255,.28);
     }
 
     #waIframe {
@@ -89,7 +58,33 @@
       height: 100%;
       flex: 1;
       border: 0;
-      background: white;
+      background: transparent;
+    }
+
+    #waKapat {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      background: rgba(30,42,55,.75);
+      backdrop-filter: blur(10px);
+      color: white;
+      font: 400 25px system-ui,sans-serif;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    }
+
+    #waKapat:hover {
+      background: rgba(30,42,55,.95);
+      transform: scale(1.06);
     }
 
     @media(max-width:600px) {
@@ -104,20 +99,19 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        max-height: none;
         border: 0;
         border-radius: 0;
+        box-shadow: none;
       }
 
-      #waUst {
-        height: 52px;
-        min-height: 52px;
-        padding: 0 18px;
+      #waKapat {
+        top: 12px;
+        right: 12px;
       }
     }
 
     @media(prefers-reduced-motion:reduce) {
-      #waDugme, #waPencere {
+      #waDugme {
         transition: none;
       }
     }
@@ -126,11 +120,14 @@
   document.head.appendChild(stil);
 
   document.body.insertAdjacentHTML('beforeend', `
-    <button id="waDugme" type="button"
+    <button id="waDugme"
+      type="button"
       aria-label="WhiskerAI sohbetini aç"
       aria-expanded="false">
-      <img src="https://whiskerhub.github.io/images/whiskerai-icon.png"
-        alt="">
+
+      <img
+        src="https://whiskerhub.github.io/images/whiskerai-icon.png"
+        alt="WhiskerAI">
     </button>
 
     <section id="waPencere"
@@ -138,18 +135,16 @@
       aria-label="WhiskerAI sohbeti"
       hidden>
 
-      <header id="waUst">
-        <span>WhiskerAI</span>
-        <button id="waKapat" type="button"
-          aria-label="Sohbeti kapat">×</button>
-      </header>
-
       <iframe
         id="waIframe"
         src="https://whiskerhub.github.io/WhiskerAI"
         title="WhiskerAI"
         allow="clipboard-write">
       </iframe>
+
+      <button id="waKapat"
+        type="button"
+        aria-label="Sohbeti kapat">×</button>
 
     </section>
   `);
@@ -176,4 +171,5 @@
       kapatPencere();
     }
   });
+
 })();
