@@ -1,74 +1,179 @@
-/* WhiskerAI sohbet düğmesi (sağ alt) */
+
 (() => {
   'use strict';
-  const ADRES = 'https://whiskerai.whiskerhub.workers.dev';   // Worker adresini tırnakların arasına yapıştır
-
-  if (!ADRES) return;   // adres yazılmadan düğme görünmez
 
   const stil = document.createElement('style');
+
   stil.textContent = `
-    #waDugme{position:fixed;right:16px;bottom:16px;z-index:25;background:#2f6f8f;color:#fff;border:0;border-radius:8px;padding:12px 16px;font:700 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
-    #waPencere{position:fixed;right:16px;bottom:72px;z-index:25;width:min(340px,calc(100vw - 32px));height:min(440px,70vh);display:flex;flex-direction:column;background:#fff;color:#1d2a36;border:3px solid #2f6f8f;border-radius:10px;box-shadow:6px 6px 0 rgba(0,0,0,.25);font:.9rem system-ui,sans-serif}
-    #waPencere[hidden]{display:none}
-    #waBaslik{background:#2f6f8f;color:#fff;padding:10px 12px;font-weight:700}
-    #waBaslik small{display:block;font-weight:400;opacity:.85}
-    #waAkis{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-    #waAkis p{margin:0;padding:8px 11px;border-radius:10px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;background:#e8f1f9}
-    #waAkis p.ben{align-self:flex-end;background:#2f6f8f;color:#fff}
-    #waForm{display:flex;gap:8px;padding:10px;border-top:1px solid #cfe0ee}
-    #waForm input{flex:1;min-width:0;font-size:16px;padding:8px;border:1px solid #9fbdd8;border-radius:6px}
-    #waForm button{background:#2f6f8f;color:#fff;border:0;border-radius:6px;padding:0 14px;cursor:pointer}
+    #waDugme {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 66px;
+      height: 66px;
+      padding: 0;
+      border: 2px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 5px 24px rgba(0,0,0,.2);
+      cursor: pointer;
+      z-index: 9998;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    #waDugme:hover {
+      transform: scale(1.09);
+      box-shadow: 0 8px 28px rgba(0,0,0,.25);
+    }
+
+    #waDugme img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #waPencere {
+      position: fixed;
+      right: 22px;
+      bottom: 102px;
+      width: min(650px, calc(100vw - 44px));
+      height: min(650px, calc(100vh - 140px));
+      z-index: 9997;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 65px rgba(0,0,0,.3);
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity .25s, transform .25s;
+    }
+
+    #waPencere[hidden] {
+      display: none;
+    }
+
+    #waUst {
+      height: 46px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: #263b4c;
+      color: white;
+      font: 700 .9rem system-ui, sans-serif;
+    }
+
+    #waKapat {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      color: white;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    #waKapat:hover {
+      background: rgba(255,255,255,.28);
+    }
+
+    #waIframe {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      border: 0;
+      background: white;
+    }
+
+    @media(max-width:600px) {
+      #waDugme {
+        width: 60px;
+        height: 60px;
+        right: 16px;
+        bottom: 16px;
+      }
+
+      #waPencere {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+      }
+
+      #waUst {
+        height: 52px;
+        min-height: 52px;
+        padding: 0 18px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #waDugme, #waPencere {
+        transition: none;
+      }
+    }
   `;
+
   document.head.appendChild(stil);
 
   document.body.insertAdjacentHTML('beforeend', `
-    <button type="button" id="waDugme" aria-expanded="false">WhiskerAI</button>
-    <div id="waPencere" role="dialog" aria-label="WhiskerAI" hidden>
-      <div id="waBaslik">WhiskerAI<small>Yapay zeka, yanılabilir. Kişisel bilgi yazma.</small></div>
-      <div id="waAkis" aria-live="polite"></div>
-      <form id="waForm"><input maxlength="500" placeholder="Bir şey sor..." aria-label="Mesaj"><button>Sor</button></form>
-    </div>`);
+    <button id="waDugme" type="button"
+      aria-label="WhiskerAI sohbetini aç"
+      aria-expanded="false">
+      <img src="https://whiskerhub.github.io/images/whiskerai-icon.png"
+        alt="">
+    </button>
 
-  const el = id => document.getElementById(id);
-  const giris = el('waForm').querySelector('input');
-  const mesajlar = [];
-  const yaz = (metin, sinif) => {
-    const p = document.createElement('p');
-    p.textContent = metin;
-    if (sinif) p.className = sinif;
-    el('waAkis').appendChild(p);
-    el('waAkis').scrollTop = el('waAkis').scrollHeight;
-    return p;
-  };
-  yaz('Miyav! Sitede takıldığın bir yer mi var?');
+    <section id="waPencere"
+      role="dialog"
+      aria-label="WhiskerAI sohbeti"
+      hidden>
 
-  el('waDugme').addEventListener('click', () => {
-    el('waPencere').hidden = !el('waPencere').hidden;
-    el('waDugme').setAttribute('aria-expanded', !el('waPencere').hidden);
-    if (!el('waPencere').hidden) giris.focus();
-  });
+      <header id="waUst">
+        <span>WhiskerAI</span>
+        <button id="waKapat" type="button"
+          aria-label="Sohbeti kapat">×</button>
+      </header>
 
-  let bekliyor = false;
-  el('waForm').addEventListener('submit', async olay => {
-    olay.preventDefault();
-    const soru = giris.value.trim();
-    if (!soru || bekliyor) return;
-    bekliyor = true;
-    giris.value = '';
-    yaz(soru, 'ben');
-    mesajlar.push({ role: 'user', content: soru });
-    const balon = yaz('Düşünüyorum...');
-    try {
-      const r = await fetch(ADRES, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mesajlar: mesajlar.slice(-6) }) });
-      const veri = await r.json();
-      if (!r.ok) throw new Error(veri.hata);
-      balon.textContent = veri.cevap;
-      mesajlar.push({ role: 'assistant', content: veri.cevap });
-    } catch (e) {
-      balon.textContent = 'Şu an cevap veremiyorum, biraz sonra yine dene.';
-      mesajlar.pop();
+      <iframe
+        id="waIframe"
+        src="https://whiskerhub.github.io/WhiskerAI"
+        title="WhiskerAI"
+        allow="clipboard-write">
+      </iframe>
+
+    </section>
+  `);
+
+  const dugme = document.getElementById('waDugme');
+  const pencere = document.getElementById('waPencere');
+  const kapat = document.getElementById('waKapat');
+
+  function ac() {
+    pencere.hidden = false;
+    dugme.setAttribute('aria-expanded', 'true');
+  }
+
+  function kapatPencere() {
+    pencere.hidden = true;
+    dugme.setAttribute('aria-expanded', 'false');
+  }
+
+  dugme.addEventListener('click', ac);
+  kapat.addEventListener('click', kapatPencere);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !pencere.hidden) {
+      kapatPencere();
     }
-    bekliyor = false;
-    el('waAkis').scrollTop = el('waAkis').scrollHeight;
   });
 })();
