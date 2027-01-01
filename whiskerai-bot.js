@@ -88,6 +88,11 @@
     }
 
     @media(max-width:600px) {
+      /* Sohbet tam ekran açıkken baloncuk yazı kutusunu örtmesin */
+      #waDugme[aria-expanded="true"] {
+        display: none;
+      }
+
       #waDugme {
         width: 60px;
         height: 60px;
@@ -156,6 +161,13 @@
   function ac() {
     pencere.hidden = false;
     dugme.setAttribute('aria-expanded', 'true');
+
+    // Bilgisayarda kutuya tıklamadan yazılabilsin
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const cerceve = document.getElementById('waIframe');
+      cerceve.focus();
+      cerceve.contentWindow?.focus();
+    }
   }
 
   function kapatPencere() {
